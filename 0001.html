@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cinematic Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Reels Container: Yeh page ko vertical scroll snap deta hai */
+        .reels-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none; /* Firefox ke liye scrollbar hide */
+        }
+
+        .reels-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari ke liye scrollbar hide */
+        }
+
+        /* Har ek single video ka section */
+        .reel-section {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            background: #111;
+        }
+
+        /* Fullscreen Video Styling */
+        .reel-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Video ko screen par stretch hone se bachata hai */
+        }
+
+        /* Overlay: Video ke upar text aur buttons ko clear dikhane ke liye gradient tint */
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: #fff;
+        }
+
+        /* Smooth Animation for Text */
+        .client-name {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUpDown 0.8s ease-out;
+        }
+
+        .event-type {
+            font-size: 14px;
+            color: #ffcc00; /* Premium Gold Color */
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        /* Premium Action Button */
+        .book-now-btn {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            width: fit-content;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .book-now-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Animation Keyframe */
+        @keyframes fadeInUpDown {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reels-container">
+        
+        <!-- REEL 1 -->
+        <div class="reel-section">
+            <!-- Sample Video Link (Aap isme apni ya client ki video clip ka link daal sakte hain) -->
+            <video class="reel-video" autoplay loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-under-a-veil-41712-large.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2 class="client-name">Rahul & Priya</h2>
+                <p class="event-type">✨ Royal Cinematic Teaser</p>
+                <button class="book-now-btn">Book My Date</button>
+            </div>
+        </div>
+
+        <!-- REEL 2 -->
+        <div class="reel-section">
+            <video class="reel-video" loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-groom-putting-the-ring-on-the-brides-finger-41707-large.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2 class="client-name">The Grand Ring Ceremony</h2>
+                <p class="event-type">📸 Pre-Wedding Shoot</p>
+                <button class="book-now-btn">Book My Date</button>
+            </div>
+        </div>
+
+        <!-- REEL 3 -->
+        <div class="reel-section">
+            <video class="reel-video" loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-holding-hands-41706-large.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2 class="client-name">Amit & Sneha</h2>
+                <p class="event-type">🎉 Traditional Destination Wedding</p>
+                <button class="book-now-btn">Book My Date</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Chota sa JavaScript takki mobile par user jab touch kare to video auto-play ho sake browser restrictions ke bina -->
+    <script>
+        const container = document.querySelector('.reels-container');
+        const videos = document.querySelectorAll('.reel-video');
+
+        container.addEventListener('scroll', () => {
+            videos.forEach(video => {
+                const rect = video.getBoundingClientRect();
+                // Agar video screen ke bilkul beech me/saamne hai to play karo, nahi to pause
+                if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
+                    video.play().catch(err => console.log("Autoplay blocked"));
+                } else {
+                    video.pause();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
